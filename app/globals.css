@@ -347,7 +347,7 @@ a {
   width: 16px;
   height: 16px;
   background: var(--surface-2);
-  color: var(--muted);
+  color: var(--muted-2);
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 600;
@@ -356,79 +356,23 @@ a {
   align-items: center;
   justify-content: center;
 }
+:root:not([data-theme="light"]) img[data-tone="black"],
+:root[data-theme="light"] img[data-tone="white"] {
+  filter: invert(1);
+}
 .tech-item__label {
   font-family: var(--font-sans);
   white-space: nowrap;
 }
 
 /* ============================================================
-   Status dot
+   Header pill
    ============================================================ */
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  display: inline-block;
-  position: relative;
-  box-shadow: 0 0 0 0 var(--ok);
-  animation: pulse 2.4s var(--ease) infinite;
-}
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--ok) 50%, transparent);
-  }
-  60% {
-    box-shadow: 0 0 0 8px color-mix(in oklch, var(--ok) 0%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--ok) 0%, transparent);
-  }
-}
-
-/* ============================================================
-   Status bar + Header pill
-   ============================================================ */
-.statusbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background: color-mix(in oklch, var(--bg) 85%, transparent);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
-  z-index: 90;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.statusbar__inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  max-width: var(--rail);
-  margin: 0 auto;
-}
-.statusbar__left,
-.statusbar__right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.statusbar__sep {
-  color: var(--border-strong);
-}
-
 .header-pill-wrap {
   position: fixed;
   top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   z-index: 80;
   display: flex;
   justify-content: center;
@@ -478,6 +422,28 @@ a {
 }
 .header-pill__item.active {
   color: var(--fg-strong);
+}
+/* Below this width the pill would run into the top-right controls. It moves to
+   the bottom edge instead, within thumb reach, and scrolls sideways if needed. */
+@media (max-width: 1180px) {
+  .header-pill-wrap {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 0 14px;
+  }
+  .header-pill {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .header-pill::-webkit-scrollbar {
+    display: none;
+  }
+  .header-pill__item {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 
 /* ============================================================
@@ -546,22 +512,6 @@ a {
   padding-top: 140px;
   padding-bottom: 80px;
   overflow-x: clip;
-}
-.hero__caption {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 36px;
-}
-.hero__caption-line {
-  flex: 0 0 36px;
-  height: 1px;
-  background: var(--border-strong);
 }
 .hero__display {
   font-family: var(--font-sans);
@@ -729,6 +679,8 @@ a {
 }
 .hero__yaml-body {
   padding: 14px 0;
+}
+.hero__yaml-row {
   display: grid;
   grid-template-columns: 38px 1fr;
 }
@@ -738,14 +690,9 @@ a {
   color: var(--muted); /* no opacity: dimming it dropped contrast to ~2:1 (WCAG 1.4.3) */
   user-select: none;
 }
-.hero__yaml-gutter span {
-  display: block;
-}
 .hero__yaml-code {
+  min-width: 0;
   padding-right: 18px;
-}
-.hero__yaml-code .line {
-  display: block;
 }
 .hero__yaml-code .k {
   color: var(--c-key);
@@ -779,8 +726,11 @@ a {
   flex-wrap: wrap;
   margin-top: 36px;
 }
-.hero__panel-actions .spacer {
-  flex: 1;
+
+.hero__socials {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .hero__meta {
@@ -1036,28 +986,28 @@ a {
   margin-left: auto;
 }
 
-/* Featured banner */
-.featured-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 18px;
-}
-.featured-banner::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
 
 /* Architecture diagram */
+.arch-wrap {
+  position: relative;
+}
+/* Stands on the top edge of the diagram, clear of the 76ch description. The
+   shift cancels the transparent margin below the feet in the PNG. */
+.arch-gopher {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  width: 172px;
+  height: auto;
+  transform: translateY(7%);
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 1024px) {
+  .arch-gopher {
+    display: none;
+  }
+}
 .arch-diagram {
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -1238,17 +1188,6 @@ a {
 }
 .tl-row.current .tl-when {
   color: var(--accent);
-}
-.tl-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px 9px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--r-pill);
 }
 
 .tl-role {
@@ -2012,6 +1951,13 @@ a {
   margin-top: 6px;
   align-self: flex-start;
 }
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
 .skip-link {
   position: fixed;
   top: 12px;
@@ -2146,6 +2092,12 @@ a {
   border-top: 1px solid var(--border);
   padding: 28px 0 36px;
 }
+@media (max-width: 1180px) {
+  /* Room for the navigation pill docked at the bottom edge. */
+  .footer {
+    padding-bottom: 96px;
+  }
+}
 .footer__inner {
   display: flex;
   flex-direction: column;
@@ -2161,12 +2113,6 @@ a {
 }
 .footer__inner a:hover {
   color: var(--fg-strong);
-}
-.footer__stack {
-  color: var(--muted-2);
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
 }
 
 /* Attribution + trademark block — quieter and smaller than the main line. */
@@ -2216,9 +2162,6 @@ a {
    Mobile
    ============================================================ */
 @media (max-width: 720px) {
-  .header-pill-wrap {
-    display: none;
-  }
   .top-controls {
     top: 14px;
     right: 14px;
@@ -2229,14 +2172,11 @@ a {
     padding: 0 11px;
     font-size: 11.5px;
   }
-  .statusbar {
-    font-size: 10.5px;
-  }
-  .statusbar__right {
-    display: none;
-  }
   .hero {
     padding-top: 100px;
+  }
+  .hero__socials {
+    margin-left: 0;
   }
   .section {
     scroll-margin-top: 60px;

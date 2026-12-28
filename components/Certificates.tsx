@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import {
@@ -84,13 +85,14 @@ function CertRow({
         onClick={() => onOpen(cert)}
         aria-label={`${copy.certView}: ${cert.title}`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- preview is a pre-rendered, already-optimised raster */}
-        <img
+        {/* The button already carries the certificate name. */}
+        <Image
           className="cert-frame__shot"
           src={cert.preview}
-          alt={cert.title}
-          loading="lazy"
-          decoding="async"
+          width={cert.previewSize[0]}
+          height={cert.previewSize[1]}
+          sizes="(max-width: 900px) 100vw, 420px"
+          alt=""
         />
         <span className="cert-frame__veil" aria-hidden="true">
           <span className="cert-frame__cue">
@@ -217,8 +219,14 @@ function Lightbox({
 
         <div className="cert-lb__stage">
           {/* Crisp preview shows instantly, then the live PDF fades in over it. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- placeholder under the PDF while it loads */}
-          <img className="cert-lb__shot" src={cert.preview} alt="" aria-hidden="true" />
+          <Image
+            className="cert-lb__shot"
+            src={cert.preview}
+            fill
+            sizes="(max-width: 1000px) 100vw, 1000px"
+            alt=""
+            aria-hidden="true"
+          />
           <iframe
             className="cert-lb__pdf"
             src={`${cert.file}#toolbar=0&navpanes=0&statusbar=0&view=Fit`}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import {
@@ -139,48 +140,60 @@ function FeaturedArchBody({ p, copy }: { p: Project; copy: Copy }) {
           <RichText text={p.description} />
         </p>
 
-        {/* Scrolls horizontally on narrow screens, so it must be keyboard-focusable. */}
-        <div
-          className="arch-diagram"
-          role="region"
-          aria-label={copy.archTopology}
-          tabIndex={0}
-        >
-          <span className="comment">{copy.archTopology}</span>
-          {"\n"}
-          {"\n"}
-          <span className="label">Simulator</span>{" "}
-          <span className="arrow">──gRPC──▶</span>{" "}
-          <span className="label">Ingest</span>{" "}
-          <span className="arrow">──NATS──▶</span>{" "}
-          <span className="label">Processor</span>{" "}
-          <span className="arrow">──▶</span>{" "}
-          <span className="label">Postgres</span>
-          {"\n"}
-          {"                                                             "}
-          <span className="arrow">│</span>
-          {"\n"}
-          <span className="label">Frontend</span>{" "}
-          <span className="arrow">◀──HTTP──</span>{" "}
-          <span className="label">Query</span>{" "}
-          <span className="arrow">◀────────────────────┘</span>
-          {"\n"}
-          {"\n"}
-          <span className="obs">{copy.archObservability}</span>
-          {"\n"}
-          <span className="obs"> traces → OTel SDK → Tempo ─┐</span>
-          {"\n"}
-          <span className="obs"> metrics → /metrics → Prom ─┼─▶ Grafana</span>
-          {"\n"}
-          <span className="obs"> logs → stdout → Loki {"     "}─┘</span>
-          {"\n"}
-          {"\n"}
-          <span className="obs">{copy.archDelivery}</span>
-          {"\n"}
-          <span className="obs">
-            {" "}
-            git push → Tekton (test + build + push) → ArgoCD → cluster
-          </span>
+        <div className="arch-wrap">
+          {/* Decorative: a gopher at the Kubernetes helm, standing on the diagram. */}
+          <Image
+            className="arch-gopher"
+            src="/gopher-kubernetes.png"
+            width={1024}
+            height={1024}
+            sizes="172px"
+            alt=""
+            aria-hidden="true"
+          />
+          {/* Scrolls horizontally on narrow screens, so it must be keyboard-focusable. */}
+          <div
+            className="arch-diagram"
+            role="region"
+            aria-label={copy.archTopology}
+            tabIndex={0}
+          >
+            <span className="comment">{copy.archTopology}</span>
+            {"\n"}
+            {"\n"}
+            <span className="label">Simulator</span>{" "}
+            <span className="arrow">──gRPC──▶</span>{" "}
+            <span className="label">Ingest</span>{" "}
+            <span className="arrow">──NATS──▶</span>{" "}
+            <span className="label">Processor</span>{" "}
+            <span className="arrow">──▶</span>{" "}
+            <span className="label">Postgres</span>
+            {"\n"}
+            {"                                                             "}
+            <span className="arrow">│</span>
+            {"\n"}
+            <span className="label">Frontend</span>{" "}
+            <span className="arrow">◀──HTTP──</span>{" "}
+            <span className="label">Query</span>{" "}
+            <span className="arrow">◀────────────────────┘</span>
+            {"\n"}
+            {"\n"}
+            <span className="obs">{copy.archObservability}</span>
+            {"\n"}
+            <span className="obs"> traces → OTel SDK → Tempo ─┐</span>
+            {"\n"}
+            <span className="obs"> metrics → /metrics → Prom ─┼─▶ Grafana</span>
+            {"\n"}
+            <span className="obs"> logs → stdout → Loki {"     "}─┘</span>
+            {"\n"}
+            {"\n"}
+            <span className="obs">{copy.archDelivery}</span>
+            {"\n"}
+            <span className="obs">
+              {" "}
+              git push → Tekton (test + build + push) → ArgoCD → cluster
+            </span>
+          </div>
         </div>
 
         <div className="proj__featured-cols">
@@ -214,8 +227,16 @@ function StandardBody({ p, copy }: { p: Project; copy: Copy }) {
       {p.image ? (
         <div className="proj__image-wrap">
           <div className="proj__image-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={p.title} loading="lazy" />
+            <Image
+              src={p.image}
+              alt={`${copy.screenshotOf} ${p.title}`}
+              fill
+              sizes={
+                p.layout.startsWith("wide")
+                  ? "(max-width: 900px) 100vw, 600px"
+                  : "(max-width: 900px) 100vw, 360px"
+              }
+            />
           </div>
         </div>
       ) : null}

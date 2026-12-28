@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { COPY, EXPERIENCE } from "@/lib/data";
@@ -65,10 +66,12 @@ export default function Experience() {
                 {...reveal()}
               >
                 {i === 0 && (
-                  // eslint-disable-next-line @next/next/no-img-element -- fixed decorative raster
-                  <img
+                  <Image
                     className="exp-gopher"
                     src="/gopher-career.png"
+                    width={1253}
+                    height={588}
+                    sizes="190px"
                     alt=""
                     aria-hidden="true"
                   />

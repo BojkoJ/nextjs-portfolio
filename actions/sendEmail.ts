@@ -1,47 +1,68 @@
 "use server";
 
-import { getErrorMessage, validateString } from "@/lib/utils";
 import { Resend } from "resend";
-import ContactFormEmail from "@/email/ContactFormEmail";
-import React from "react";
+import { CONTROLLER } from "@/lib/legal";
+import { isEmail, validateString } from "@/lib/utils";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export type SendEmailResult =
+  | { ok: true }
+  | { ok: false; reason: "invalid" | "busy" | "failed" };
 
-export const sendEmail = async (formData: FormData) => {
+// Best-effort brake against someone burning the Resend quota. Deliberately
+// global per server instance and not per IP, so no personal data is processed
+// for it. The privacy notice would have to change otherwise.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 10;
+let recentSends: number[] = [];
+
+function takeSlot(): boolean {
+  const now = Date.now();
+  recentSends = recentSends.filter((t) => now - t < WINDOW_MS);
+  if (recentSends.length >= MAX_PER_WINDOW) return false;
+  recentSends.push(now);
+  return true;
+}
+
+export async function sendEmail(formData: FormData): Promise<SendEmailResult> {
+  // Honeypot: people never see the field, so only bots fill it in. Report
+  // success so they have nothing to adapt to.
+  if (formData.get("leave_blank")) return { ok: true };
+
   const senderEmail = formData.get("email");
   const message = formData.get("message");
 
-  // Consent is the legal basis (Art. 6(1)(a) GDPR) — enforce it server-side too,
-  // the client-side `required` attribute is trivially bypassed.
-  if (formData.get("consent") !== "on") {
-    return { error: "Consent to personal data processing is required." };
+  // Consent is the legal basis (Art. 6(1)(a) GDPR), so enforce it server-side
+  // too: the client-side `required` attribute is trivially bypassed.
+  if (
+    formData.get("consent") !== "on" ||
+    !isEmail(senderEmail) ||
+    !validateString(message, 5000)
+  ) {
+    return { ok: false, reason: "invalid" };
   }
-  if (!validateString(senderEmail, 250)) {
-    return { error: "Invalid sender email." };
-  }
-  if (!validateString(message, 5000)) {
-    return { error: "Invalid message." };
-  }
+  if (!takeSlot()) return { ok: false, reason: "busy" };
 
   try {
-    const { data, error } = await resend.emails.send({
+    // Created here, not at module scope: the constructor throws without a key.
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
       from: "Contact form <onboarding@resend.dev>",
-      to: "honzabojko@seznam.cz",
+      to: CONTROLLER.email,
       subject: "Message from portfolio contact form",
       replyTo: senderEmail,
-      react: React.createElement(ContactFormEmail, {
-        message,
-        senderEmail,
-        consentAt: new Date().toISOString(),
-      }),
+      // Plain text on purpose: visitor input can never turn into markup.
+      text: [
+        message.trim(),
+        "---",
+        `Odesílatel: ${senderEmail}`,
+        `Souhlas se zpracováním osobních údajů udělen: ${new Date().toISOString()}`,
+      ].join("\n\n"),
     });
-
-    if (error) {
-      return { error: getErrorMessage(error) };
-    }
-
-    return { data };
+    if (error) throw error;
+    return { ok: true };
   } catch (error) {
-    return { error: getErrorMessage(error) };
+    // Details stay in the server log, the visitor only learns that it failed.
+    console.error("Contact form: sending failed", error);
+    return { ok: false, reason: "failed" };
   }
-};
+}

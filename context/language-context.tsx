@@ -6,7 +6,6 @@ import type { Lang } from "@/lib/data";
 type LanguageContextValue = {
   language: Lang;
   setLanguage: (lang: Lang) => void;
-  toggleLanguage: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -42,11 +41,8 @@ export default function LanguageContextProvider({
     }
   };
 
-  const toggleLanguage = () =>
-    setLanguage(language === "english" ? "czech" : "english");
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
       {children}
     </LanguageContext.Provider>
   );

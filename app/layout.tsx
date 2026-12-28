@@ -6,6 +6,7 @@ import HeaderPill from "@/components/HeaderPill";
 import TopControls from "@/components/TopControls";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,10 +20,17 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const title = "Jan Bojko Portfolio";
+const description =
+  "Portfolio of Jan Bojko, cloud-native full-stack developer based in Ostrava, Czechia. Building distributed systems in Go, Kubernetes and Next.js.";
+
 export const metadata: Metadata = {
-  title: "Jan Bojko Portfolio",
-  description:
-    "Portfolio of Jan Bojko, cloud-native full-stack developer based in Ostrava, Czechia. Building distributed systems in Go, Kubernetes and Next.js.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Jan Bojko", title, description },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

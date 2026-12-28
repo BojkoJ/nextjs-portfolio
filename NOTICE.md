@@ -12,7 +12,7 @@ without permission from the respective owner.
   `lib/privacy.ts`.
 - `public/photoMe.jpg`, `public/CV.pdf` and everything in `public/certs/`
   (personal documents and certificates).
-- Screenshots of client and personal projects in `public/*.png`. These depict
+- Screenshots of client and personal projects in `public/*.png` and `public/*.webp`. These depict
   third-party websites and brands owned by their respective clients/authors.
 - Client names and quotes in the testimonials must not be reused.
 
@@ -25,11 +25,12 @@ without permission from the respective owner.
   Files derived from it (`lib/gopherHeadSvg.ts`, `components/Gopher*.tsx`) stay
   under CC BY 3.0 and are **not** MIT-licensed.
 - **Gopher pack**: [MariaLetta/free-gophers-pack](https://github.com/MariaLetta/free-gophers-pack), CC0.
-- **`public/gopher-train.png`, `public/gopher-career.png`**: AI-generated
-  illustrations (Google Gemini).
+- **`public/gopher-train.png`, `public/gopher-career.png`,
+  `public/gopher-kubernetes.png`**: AI-generated illustrations (Google Gemini).
 - **Technology logos** (`public/icons/`, inline SVGs in `lib/icons.ts`): logos
   and trademarks of their respective owners, used for identification only
-  (collected via [svgl.app](https://svgl.app)). No affiliation or endorsement
+  (collected via [svgl.app](https://svgl.app) and
+  [Simple Icons](https://simpleicons.org)). No affiliation or endorsement
   is implied.
 - **Fonts**: Inter and JetBrains Mono, [SIL Open Font License 1.1](https://openfontlicense.org),
   self-hosted at build time by `next/font`.

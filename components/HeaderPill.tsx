@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { COPY, LINKS, SECTION_IDS } from "@/lib/data";
 import { useActiveSection } from "@/lib/hooks";
-import { smoothScrollTo } from "@/lib/scroll";
+import { scrollBehavior, smoothScrollTo } from "@/lib/scroll";
 
 export default function HeaderPill() {
   const { language } = useLanguage();
@@ -13,20 +14,36 @@ export default function HeaderPill() {
   const active = useActiveSection(SECTION_IDS);
   // On sub-pages (e.g. /privacy) the section anchors live on the home page.
   const onHome = usePathname() === "/";
+  const navRef = useRef<HTMLElement>(null);
+
+  // On narrow screens the pill scrolls sideways: keep the active item in view.
+  useEffect(() => {
+    const nav = navRef.current;
+    const item = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (!nav || !item || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({
+      left: item.offsetLeft - (nav.clientWidth - item.offsetWidth) / 2,
+      behavior: scrollBehavior(),
+    });
+  }, [active, language, onHome]);
 
   const onClick = (e: React.MouseEvent, hash: string) => {
     if (!onHome) return; // let the browser navigate to "/#section"
     e.preventDefault();
     const id = hash.slice(1).toLowerCase();
     smoothScrollTo(id);
-    if (typeof history !== "undefined" && history.pushState) {
-      history.pushState(null, "", hash);
-    }
+    history.pushState(null, "", hash);
   };
 
   return (
     <div className="header-pill-wrap">
-      <nav className="header-pill" aria-label={COPY[language].navLabel}>
+      {/* layoutScroll: the indicator has to account for the sideways scroll. */}
+      <motion.nav
+        ref={navRef}
+        layoutScroll
+        className="header-pill"
+        aria-label={COPY[language].navLabel}
+      >
         {links.map((l) => {
           const id = l.hash.slice(1).toLowerCase();
           const isActive = onHome && active === id;
@@ -36,6 +53,7 @@ export default function HeaderPill() {
               href={onHome ? l.hash : `/${l.hash}`}
               onClick={(e) => onClick(e, l.hash)}
               className={"header-pill__item" + (isActive ? " active" : "")}
+              aria-current={isActive ? "location" : undefined}
             >
               {isActive && (
                 <motion.span
@@ -50,7 +68,7 @@ export default function HeaderPill() {
             </a>
           );
         })}
-      </nav>
+      </motion.nav>
     </div>
   );
 }

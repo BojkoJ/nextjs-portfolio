@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { iconSrc, inlineIconHtml } from "@/lib/icons";
+import { iconSrc, iconTone, inlineIconHtml } from "@/lib/icons";
 
 // Tech badge icon: inline SVG/PNG override -> self-hosted /icons SVG → mono initials.
 export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
@@ -50,6 +50,7 @@ export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
+      data-tone={iconTone(name)}
       alt="" /* decorative: every use sits next to the tech name as text */
       width={size}
       height={size}

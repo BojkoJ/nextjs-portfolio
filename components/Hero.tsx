@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { useLanguage } from "@/context/language-context";
 import { COPY, buildYaml, type Copy, type Lang } from "@/lib/data";
+import { CONTROLLER } from "@/lib/legal";
 import { Icon } from "./ui/Icon";
 import GopherPeek from "./GopherPeek";
 import GopherEyes from "./GopherEyes";
@@ -21,20 +22,18 @@ function HeroYaml({ copy, lang }: { copy: Copy; lang: Lang }) {
         </span>
       </div>
       <div className="hero__yaml-body">
-        <div className="hero__yaml-gutter">
-          {lines.map((_, i) => (
-            <span key={i}>{i + 1}</span>
-          ))}
-        </div>
-        <div className="hero__yaml-code">
-          {lines.map((line, i) => (
+        {/* Number and code share a row, so they stay aligned when a line wraps. */}
+        {lines.map((line, i) => (
+          <div key={i} className="hero__yaml-row">
+            <span className="hero__yaml-gutter" aria-hidden="true">
+              {i + 1}
+            </span>
             <span
-              key={i}
-              className="line"
+              className="hero__yaml-code"
               dangerouslySetInnerHTML={{ __html: line }}
             />
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </motion.div>
   );
@@ -78,32 +77,33 @@ export default function Hero() {
                 {copy.hero.ctaAlt}
                 <Icon name="download" size={15} />
               </a>
-              <span className="spacer" />
-              <a
-                className="icon-link icon-link--big"
-                href="https://github.com/BojkoJ"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-              >
-                <Icon name="github" size={20} />
-              </a>
-              <a
-                className="icon-link icon-link--big"
-                href="https://linkedin.com/in/jan-bojko/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Icon name="linkedin" size={20} />
-              </a>
-              <a
-                className="icon-link icon-link--big"
-                href="mailto:honzabojko@seznam.cz"
-                aria-label="Email"
-              >
-                <Icon name="mail" size={20} />
-              </a>
+              <div className="hero__socials">
+                <a
+                  className="icon-link icon-link--big"
+                  href="https://github.com/BojkoJ"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                >
+                  <Icon name="github" size={20} />
+                </a>
+                <a
+                  className="icon-link icon-link--big"
+                  href="https://linkedin.com/in/jan-bojko/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <Icon name="linkedin" size={20} />
+                </a>
+                <a
+                  className="icon-link icon-link--big"
+                  href={`mailto:${CONTROLLER.email}`}
+                  aria-label="Email"
+                >
+                  <Icon name="mail" size={20} />
+                </a>
+              </div>
             </motion.div>
           </div>
 

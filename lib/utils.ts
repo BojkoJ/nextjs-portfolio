@@ -1,26 +1,14 @@
 export const validateString = (
   value: unknown,
   maxLength: number
-): value is string => {
-  if (!value || typeof value !== "string" || value.length > maxLength) {
-    return false;
-  }
+): value is string =>
+  typeof value === "string" &&
+  value.trim().length > 0 &&
+  value.length <= maxLength;
 
-  return true;
-};
+// Deliberately simple: one address, no separators or angle brackets, so the
+// value is safe to use as Reply-To. Real verification is replying to it.
+const EMAIL = /^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:".]{2,}$/;
 
-export const getErrorMessage = (error: unknown): string => {
-  let message: string;
-
-  if (error instanceof Error) {
-    message = error.message;
-  } else if (error && typeof error === "object" && "message" in error) {
-    message = String(error.message);
-  } else if (typeof error === "string") {
-    message = error;
-  } else {
-    message = "Something went wrong";
-  }
-
-  return message;
-};
+export const isEmail = (value: unknown): value is string =>
+  validateString(value, 250) && EMAIL.test(value);

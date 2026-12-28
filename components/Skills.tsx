@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { COPY, SKILLS } from "@/lib/data";
@@ -20,10 +21,12 @@ export default function Skills() {
         <div className="skills-grid">
           {/* Decorative: the stack as a gopher steam train, riding the
               separator line above the grid like a rail. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- fixed decorative raster */}
-          <img
+          <Image
             className="stack-train"
             src="/gopher-train.png"
+            width={1899}
+            height={361}
+            sizes="840px"
             alt=""
             aria-hidden="true"
           />

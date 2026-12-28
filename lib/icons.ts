@@ -86,7 +86,30 @@ export const ICONS: Record<string, string> = {
   Figma: "figma",
   "UI/UX": "figma",
   "UI/UX design": "figma",
+  Resend: "resend_dark",
+  Playwright: "playwright",
+  GSAP: "gsap",
 };
+
+// Single-colour logos disappear on a background of the same tone. Black ones are
+// inverted in the dark theme and white ones in the light theme (globals.css).
+const BLACK_LOGOS = new Set(["php", "payload"]);
+const WHITE_LOGOS = new Set([
+  "expressjs_dark",
+  "github_dark",
+  "prisma_dark",
+  "railway_dark",
+  "resend_dark",
+  "shadcn-ui_dark",
+  "vercel_dark",
+]);
+
+export function iconTone(name: string): "black" | "white" | undefined {
+  const slug = ICONS[name];
+  if (BLACK_LOGOS.has(slug)) return "black";
+  if (WHITE_LOGOS.has(slug)) return "white";
+  return undefined;
+}
 
 export function iconSrc(name: string): string | null {
   const slug = ICONS[name];
@@ -130,6 +153,8 @@ export const TECH_HREFS: Record<string, string> = {
   "Clerk Auth": "https://clerk.com",
   NextAuth: "https://authjs.dev",
   Resend: "https://resend.com",
+  GSAP: "https://gsap.com",
+  Playwright: "https://playwright.dev",
   Stripe: "https://stripe.com",
   Uploadthing: "https://uploadthing.com",
   EdgeStore: "https://edgestore.dev",

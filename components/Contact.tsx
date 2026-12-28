@@ -3,42 +3,39 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { PRIVACY_PATH } from "@/lib/legal";
+import { CONTROLLER, PRIVACY_PATH } from "@/lib/legal";
 import { useLanguage } from "@/context/language-context";
 import { COPY } from "@/lib/data";
 import { SectionHead } from "./ui/SectionHead";
 import { Icon } from "./ui/Icon";
 import { reveal } from "@/lib/motion";
-import { sendEmail } from "@/actions/sendEmail";
+import { sendEmail, type SendEmailResult } from "@/actions/sendEmail";
 
 export default function Contact() {
   const { language } = useLanguage();
   const copy = COPY[language];
 
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const formData = new FormData(form);
+    setStatus("sending");
 
-    setSending(true);
-    setError(null);
-    setSent(false);
+    // The call itself rejects when the visitor is offline or a new version was
+    // deployed meanwhile. The typed message has to survive that.
+    const result: SendEmailResult = await sendEmail(new FormData(form)).catch(
+      () => ({ ok: false, reason: "failed" })
+    );
 
-    const result = await sendEmail(formData);
-
-    setSending(false);
-    if (result?.error) {
-      setError(copy.formErrorMsg);
+    if (!result.ok) {
+      setStatus("error");
       return;
     }
-
-    setSent(true);
     form.reset();
-    setTimeout(() => setSent(false), 4000);
+    setStatus("sent");
   };
 
   return (
@@ -55,14 +52,14 @@ export default function Contact() {
         </motion.p>
         <motion.p className="contact-direct" {...reveal(0.1)}>
           {copy.contactDirect}{" "}
-          <a href="mailto:honzabojko@seznam.cz">honzabojko@seznam.cz</a>
+          <a href={`mailto:${CONTROLLER.email}`}>{CONTROLLER.email}</a>
         </motion.p>
 
         <motion.div className="contact-grid" {...reveal(0.14)}>
           <div className="contact-channels">
-            <a href="mailto:honzabojko@seznam.cz">
+            <a href={`mailto:${CONTROLLER.email}`}>
               <span className="label">email</span>
-              <span className="val">honzabojko@seznam.cz</span>
+              <span className="val">{CONTROLLER.email}</span>
             </a>
             <a
               href="https://github.com/BojkoJ"
@@ -81,12 +78,21 @@ export default function Contact() {
               <span className="val">jan-bojko</span>
             </a>
             <a href="/CV.pdf" download>
-              <span className="label">résumé</span>
+              <span className="label">{copy.cvLabel}</span>
               <span className="val">{copy.cvChannel}</span>
             </a>
           </div>
 
           <form className="contact-form" onSubmit={onSubmit}>
+            {/* Honeypot for bots, checked in the server action. */}
+            <input
+              className="form-trap"
+              type="text"
+              name="leave_blank"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div className="field">
               <label htmlFor="cf-email">
                 {copy.contactForm.emailLabel}
@@ -96,6 +102,7 @@ export default function Contact() {
                 id="cf-email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
                 maxLength={250}
                 placeholder={copy.contactForm.emailPh}
@@ -132,19 +139,19 @@ export default function Contact() {
             <button
               type="submit"
               className="btn btn--primary form-submit"
-              disabled={sending}
+              disabled={status === "sending"}
             >
-              {sending ? copy.formSending : copy.contactForm.submit}
+              {status === "sending" ? copy.formSending : copy.contactForm.submit}
               <Icon name="send" size={14} />
             </button>
-            {sent ? (
+            {status === "sent" ? (
               <div className="form-sent" role="status">
                 ✓ {copy.formSentMsg}
               </div>
             ) : null}
-            {error ? (
+            {status === "error" ? (
               <div className="form-error" role="alert">
-                {error}
+                {copy.formErrorMsg}
               </div>
             ) : null}
           </form>

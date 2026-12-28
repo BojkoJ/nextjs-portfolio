@@ -8,6 +8,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Major versions the lint stack of eslint-config-next 16 does not support yet.
+    # Drop an entry once its peer dependencies allow the new major.
+    ignore:
+      - dependency-name: eslint # react, import and jsx-a11y plugins: ESLint <= 9
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript # typescript-eslint: TypeScript < 6.1
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

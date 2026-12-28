@@ -50,9 +50,7 @@ export type HeroMeta = { label: string; value: string; sub: string };
 
 export type Copy = {
   hero: {
-    caption: string;
     yamlPath: string;
-    yamlSchema: string;
     displayPre: string;
     displayKey: string;
     displayPost: string;
@@ -68,17 +66,11 @@ export type Copy = {
   aboutTitle: string;
   aboutCopy: string[];
   projectsTitle: string;
-  projectsAside: string;
   experienceTitle: string;
-  experienceAside: string;
   skillsTitle: string;
-  skillsAside: string;
   testimonialsTitle: string;
-  testimonialsAside: string;
   certsTitle: string;
-  certsAside: string;
   certView: string;
-  certIssued: string;
   certOpen: string;
   certDownload: string;
   contactTitle: string;
@@ -95,12 +87,10 @@ export type Copy = {
     consentPre: string;
     consentLink: string;
   };
-  role: string;
   footerPrivacy: string;
   skipToContent: string;
   closeLabel: string;
   navLabel: string;
-  project: string;
   footerLine: string;
   footerArtwork: string;
   footerModified: string;
@@ -120,7 +110,16 @@ export type Copy = {
   formSending: string;
   formSentMsg: string;
   formErrorMsg: string;
+  cvLabel: string;
   cvChannel: string;
+  screenshotOf: string;
+  languageLabel: string;
+  themeLabel: string;
+  themeLight: string;
+  themeDark: string;
+  notFoundTitle: string;
+  notFoundText: string;
+  notFoundBack: string;
   archTopology: string;
   archObservability: string;
   archDelivery: string;
@@ -129,9 +128,7 @@ export type Copy = {
 export const COPY: Record<Lang, Copy> = {
   english: {
     hero: {
-      caption: "// Portfolio · v3.0 · Updated 2026",
       yamlPath: "~/jan-bojko/about.yaml",
-      yamlSchema: "schema: profile/v3",
       displayPre: "Jan Bojko",
       displayKey: "cloud-native",
       displayPost: "full-stack developer",
@@ -166,17 +163,11 @@ export const COPY: Record<Lang, Copy> = {
       "What I enjoy about software engineering is problem-solving, or those moments when an architectural decision pays off months later. I value **clean architecture**, deliberately defined boundaries, and tools that make life easier for the next person working on the repository.",
     ],
     projectsTitle: "Selected work",
-    projectsAside: "11 shipped · 1 in progress",
     experienceTitle: "Experience",
-    experienceAside: "chronological",
     skillsTitle: "Stack",
-    skillsAside: "tools I reach for",
     testimonialsTitle: "Clients",
-    testimonialsAside: "freelance",
     certsTitle: "Certificates",
-    certsAside: "Oracle · Cisco · ECDL",
     certView: "View certificate",
-    certIssued: "Issued by",
     certOpen: "Open PDF",
     certDownload: "Download",
     contactTitle: "Contact",
@@ -194,12 +185,10 @@ export const COPY: Record<Lang, Copy> = {
       consentPre: "I agree to the ",
       consentLink: "processing of personal data",
     },
-    role: "Client",
     footerPrivacy: "Privacy policy",
     skipToContent: "Skip to content",
     closeLabel: "Close",
     navLabel: "Primary",
-    project: "Project",
     footerLine:
       "© 2026 Jan Bojko. Built with React, Next.js, TypeScript, Tailwind & Framer Motion. Hosted on Vercel.",
     footerArtwork: "Artwork",
@@ -207,7 +196,7 @@ export const COPY: Record<Lang, Copy> = {
     footerVector: "Vector",
     footerIcons: "Icons",
     footerTrain:
-      "Stack train and gophers in experience section illustrations are AI-generated with",
+      "The stack train, the gophers in the experience section and the gopher at the helm are AI-generated with",
     footerTrademark:
       "All product names, logos and brands are property of their respective owners and are used here for identification purposes only. Their use does not imply any affiliation with or endorsement by them.",
     btnLiveDemo: "Live Demo",
@@ -220,17 +209,25 @@ export const COPY: Record<Lang, Copy> = {
     stackLabel: "Stack",
     formSending: "Sending…",
     formSentMsg: "Message sent. Thanks!",
-    formErrorMsg: "Something went wrong. Please try again.",
+    formErrorMsg:
+      "Your message could not be sent. Please try again, or e-mail me directly.",
+    cvLabel: "résumé",
     cvChannel: "CV.pdf · download",
+    screenshotOf: "Screenshot:",
+    languageLabel: "Language",
+    themeLabel: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    notFoundTitle: "Page not found",
+    notFoundText: "This address does not lead anywhere. It may have moved.",
+    notFoundBack: "Back to the portfolio",
     archTopology: "// system topology",
     archObservability: "observability:",
     archDelivery: "delivery:",
   },
   czech: {
     hero: {
-      caption: "// Portfolio · v3.0 · Aktualizováno 2026",
       yamlPath: "~/jan-bojko/about.yaml",
-      yamlSchema: "schema: profile/v3",
       displayPre: "Jan Bojko",
       displayKey: "cloud-native",
       displayPost: "full-stack vývojář",
@@ -265,24 +262,18 @@ export const COPY: Record<Lang, Copy> = {
       "Na softwarovém inženýrství mě baví řešení problému, či ty chvíle kdy se architektonické rozhodnutí vyplatí o měsíce později. Záleží mi na **čisté architektuře**, vědomě nakreslených hranicích a nástrojích, které usnadní práci dalšímu člověku v repozitáři.",
     ],
     projectsTitle: "Vybraná práce",
-    projectsAside: "11 dokončených · 1 v procesu",
     experienceTitle: "Zkušenosti",
-    experienceAside: "chronologicky",
     skillsTitle: "Stack",
-    skillsAside: "nástroje, ke kterým sahám",
     testimonialsTitle: "Klienti",
-    testimonialsAside: "freelance",
     certsTitle: "Certifikáty",
-    certsAside: "Oracle · Cisco · ECDL",
     certView: "Zobrazit certifikát",
-    certIssued: "Vydal",
     certOpen: "Otevřít PDF",
     certDownload: "Stáhnout",
     contactTitle: "Kontakt",
     contactLede: "Aktuálně jsem otevřený",
     contactLedeAccent: "freelance spolupráci.",
     contactLedeSub:
-      "Hlavně cloud-native a full-stack věci (Next.js, TypeScript, Go, k8s). Naváhejte mě kontaktovat zde, přes kontaktní formulář, pokud na něčem pracujete, a můžeme se domluvit na oboustranně lukrativní spolupráci.",
+      "Hlavně cloud-native a full-stack věci (Next.js, TypeScript, Go, k8s). Neváhejte mě kontaktovat zde, přes kontaktní formulář, pokud na něčem pracujete, a můžeme se domluvit na oboustranně lukrativní spolupráci.",
     contactDirect: "Nebo přímo na",
     contactForm: {
       emailLabel: "Váš email",
@@ -293,12 +284,10 @@ export const COPY: Record<Lang, Copy> = {
       consentPre: "Souhlasím se ",
       consentLink: "zpracováním osobních údajů",
     },
-    role: "Klient",
     footerPrivacy: "Zásady ochrany osobních údajů",
     skipToContent: "Přeskočit na obsah",
     closeLabel: "Zavřít",
     navLabel: "Hlavní navigace",
-    project: "Projekt",
     footerLine:
       "© 2026 Jan Bojko. Postaveno v React, Next.js, TypeScript, Tailwind & Framer Motion. Hostováno na Vercelu.",
     footerArtwork: "Grafika",
@@ -306,7 +295,7 @@ export const COPY: Record<Lang, Copy> = {
     footerVector: "Vektor",
     footerIcons: "Ikony",
     footerTrain:
-      "Ilustrace vláčku a gopherů v sekci zkušenosti jsou vytvořeny pomocí AI",
+      "Ilustrace vláčku, gopherů v sekci zkušenosti a gophera u kormidla jsou vytvořeny pomocí AI",
     footerTrademark:
       "Všechny názvy produktů, loga a značky jsou majetkem příslušných vlastníků a jsou zde použity pouze pro účely identifikace. Jejich použití neznamená žádné spojení s nimi ani jejich podporu.",
     btnLiveDemo: "Live Demo",
@@ -319,8 +308,18 @@ export const COPY: Record<Lang, Copy> = {
     stackLabel: "Stack",
     formSending: "Odesílám…",
     formSentMsg: "Zpráva odeslána. Díky!",
-    formErrorMsg: "Něco se pokazilo. Zkus to prosím znovu.",
+    formErrorMsg:
+      "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo mi napište přímo na e-mail.",
+    cvLabel: "životopis",
     cvChannel: "CV.pdf · stáhnout",
+    screenshotOf: "Snímek obrazovky:",
+    languageLabel: "Jazyk",
+    themeLabel: "Vzhled",
+    themeLight: "Světlý",
+    themeDark: "Tmavý",
+    notFoundTitle: "Stránka nenalezena",
+    notFoundText: "Tahle adresa nikam nevede. Stránka se možná přesunula.",
+    notFoundBack: "Zpět na portfolio",
     archTopology: "// topologie systému",
     archObservability: "observabilita:",
     archDelivery: "delivery:",
@@ -333,7 +332,11 @@ export const COPY: Record<Lang, Copy> = {
 // closedSource: true → GitHub button shown but disabled with tooltip
 // --------------------------------------------------------------------
 export type ProjectLayout =
-  "featured-arch" | "wide" | "wide-reverse" | "landscape" | "landscape-reverse";
+  | "featured-arch"
+  | "wide"
+  | "wide-reverse"
+  | "landscape"
+  | "landscape-reverse";
 
 export type Project = {
   slug: string;
@@ -396,29 +399,34 @@ const PROJECTS_EN: Project[] = [
   {
     slug: "martazahrada",
     title: "Martazahrada",
-    year: "2025",
-    type: "Freelance · e-commerce",
+    year: "2026",
+    type: "Freelance · custom CMS",
     kind: "production",
     layout: "wide",
     description:
-      "Full-stack e-commerce platform for a Czech garden-supplies merchant. I owned **UX research, UI/UX design, frontend, backend and CMS** end-to-end. Modern, opinionated stack with a custom Payload CMS so the client can run the shop independently.",
+      "Website of a painter and garden designer: a gallery of paintings, garden design and a catalogue of 100+ perennials that can be reserved for pickup in season. Redesigned and rebuilt from the ground up. Instead of an off-the-shelf CMS it runs on **my own admin with live editing**: the owner clicks a text or photo right on the page, changes it and publishes. Every change can be undone.",
     bullets: [
-      "Designed in Figma · solo build · ~14k LOC",
-      "Custom CMS with role-based content workflows",
-      "Stripe + Packeta · multi-step checkout",
+      "Live editor for 23 pages · autosaved drafts, undo/redo, publish history",
+      "Stock updates from Excel · preview of every change, import can be reverted",
+      "Reservations · e-mail confirmation, stock holds, sales dates, no online payments",
+      "Gallery wall with paintings in true relative scale · WebGL light over the relief",
+      "Scroll-driven GSAP scenes · no cookies, no tracking",
+      "Sign-in with 2FA · 1,000+ automated tests",
     ],
     tags: [
       "Next.js",
       "TypeScript",
       "React",
-      "PayloadCMS",
-      "tRPC",
-      "Zustand",
       "TailwindCSS",
+      "GSAP",
+      "Drizzle",
       "PostgreSQL",
-      "Figma",
+      "Server Actions",
+      "Uploadthing",
+      "Resend",
+      "Playwright",
     ],
-    image: "/martazahrada.png",
+    image: "/martazahrada.webp",
     demoUrl: "https://www.martazahrada.cz",
     repoUrl: null,
     closedSource: true,
@@ -484,7 +492,7 @@ const PROJECTS_EN: Project[] = [
     kind: "shipped",
     layout: "landscape-reverse",
     description:
-      "Czech e-commerce platform for digital products: icon sets, UI kits, design assets. Full-stack Next.js with Payload CMS, Stripe payments, tRPC, and a Mongo data layer.",
+      "Czech e-commerce platform for digital products: icon sets, UI kits, design assets. Full-stack Next.js with Payload CMS, Stripe payments, tRPC, and a Postgres data layer.",
     bullets: [
       "Marketplace pattern · digital downloads",
       "Stripe · payment & licensing flow",
@@ -615,14 +623,21 @@ const PROJECTS_EN: Project[] = [
   {
     slug: "poppkova2",
     title: "Autoškola Poppková · v2",
-    year: "2024",
-    type: "Freelance · redesign",
-    kind: "shipped",
-    layout: "landscape",
+    year: "2026",
+    type: "Freelance · redesign + CMS",
+    kind: "production",
+    layout: "wide",
     description:
-      "Complete redesign and CMS rebuild of my first-ever client project. New UI in Tailwind, custom PHP-backed CMS so the owner can manage prices, courses and reviews independently.",
-    tags: ["React", "TypeScript", "TailwindCSS", "PHP", "MySQL"],
-    image: "/poppkova2.png",
+      "New website for my first-ever client, a driving school. The look comes from the **blue road sign**. Behind it is **a custom PHP CMS** where the owner manages course dates and capacity, prices, instructors, galleries and reviews on her own.",
+    bullets: [
+      "Course dates with capacity · one click per sign-up, free seats update on the site",
+      "Bulk photo upload · resized in the browser, re-encoded without EXIF and GPS",
+      "Review moderation, price list and fees, instructors, three galleries, site settings",
+      "CSRF tokens, prepared statements, sign-in attempts limited per IP",
+      "GDPR · opt-in cookies, Google Maps loads only after consent",
+    ],
+    tags: ["React", "TypeScript", "Vite", "TailwindCSS", "PHP", "MySQL"],
+    image: "/poppkova2.webp",
     demoUrl: "https://autoskolapoppkova.cz",
     repoUrl: null,
     closedSource: true,
@@ -643,10 +658,13 @@ const PROJECTS_EN: Project[] = [
   },
 ];
 
-// Czech projects reuse the English structure with localized strings.
-const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
-  {
-    title: "Smart Tracking System",
+// Czech projects reuse the English structure with localized strings. Keyed by
+// slug, so reordering or adding a project can never mix up the translations.
+type ProjectTranslation = Pick<Project, "type" | "kind" | "description"> &
+  Partial<Pick<Project, "bullets">>;
+
+const PROJECTS_CZ: Record<string, ProjectTranslation> = {
+  "smart-tracking": {
     type: "Diplomová práce",
     kind: "cloud-native · v procesu",
     description:
@@ -658,20 +676,21 @@ const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
       "72 unit testů · clean architecture · DI · CQRS",
     ],
   },
-  {
-    title: "Martazahrada",
-    type: "Freelance · e-commerce",
+  martazahrada: {
+    type: "Freelance · vlastní CMS",
     kind: "produkce",
     description:
-      "Full-stack e-commerce platforma pro českou prodejkyni zahradnických potřeb. Vlastnil jsem **UX research, UI/UX design, frontend, backend i CMS** od začátku do konce. Moderní stack s vlastním Payload CMS, aby si klient mohl eshop řídit sám.",
+      "Web malířky a zahradní designérky: galerie obrazů, návrhy zahrad a katalog více než stovky trvalek, které jde v sezóně rezervovat k vyzvednutí. Kompletně přepracovaný od vzhledu po databázi. Místo hotového CMS má **vlastní administraci s live editem**: majitelka klikne na text nebo fotku přímo na stránce, upraví je a zveřejní. Každou změnu může vzít zpět.",
     bullets: [
-      "Návrh ve Figmě · solo build · ~14k LOC",
-      "Vlastní CMS s rolemi a content workflow",
-      "Stripe + Zásilkovna · vícekrokový checkout",
+      "Live edit 23 stránek · automatické ukládání, krok zpět, historie zveřejnění",
+      "Úprava skladu z Excelu · náhled všech změn, import jde vrátit",
+      "Rezervace · potvrzení e-mailem, hlídání volných kusů, termíny prodeje, bez plateb online",
+      "Galerie jako zeď s obrazy ve skutečném poměru velikostí · nasvícení reliéfu ve WebGL",
+      "Scény při scrollování v GSAP · bez cookies a sledování",
+      "Přihlášení s 2FA · přes 1 000 automatických testů",
     ],
   },
-  {
-    title: "Nxsxnity",
+  nxsxnity: {
     type: "Freelance · e-commerce",
     kind: "produkce",
     description:
@@ -684,8 +703,7 @@ const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
       "Vlastní design system · 100 % Tailwind",
     ],
   },
-  {
-    title: "LXI Simulator",
+  simulator: {
     type: "Pickering Interfaces",
     kind: "interní nástroj",
     description:
@@ -696,20 +714,18 @@ const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
       "Redesignované UI/UX ve Figmě",
     ],
   },
-  {
-    title: "DigiShark",
+  digishark: {
     type: "Osobní · marketplace",
     kind: "vydáno",
     description:
-      "Česká e-commerce platforma pro digitální produkty: sady ikon, UI kity, design assety. Full-stack Next.js s Payload CMS, Stripe platbami, tRPC a Mongo datovou vrstvou.",
+      "Česká e-commerce platforma pro digitální produkty: sady ikon, UI kity, design assety. Full-stack Next.js s Payload CMS, Stripe platbami, tRPC a datovou vrstvou v Postgresu.",
     bullets: [
       "Marketplace pattern · digitální downloady",
       "Stripe · platby a licencování",
       "Payload CMS · dashboard pro prodejce",
     ],
   },
-  {
-    title: "Effortly",
+  effortly: {
     type: "Osobní · SaaS klon",
     kind: "vydáno",
     description:
@@ -720,22 +736,19 @@ const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
       "Stripe předplatné · audit trail",
     ],
   },
-  {
-    title: "NoteIt",
+  noteit: {
     type: "Osobní · klon Notionu",
     kind: "vydáno",
     description:
       "Aplikace pro poznámky inspirovaná Notionem: hierarchické stránky, rich-text bloky, nahrávání souborů a real-time persistence v Convex. Auth přes Clerk.",
   },
-  {
-    title: "Breadit",
+  breadit: {
     type: "Osobní · klon Redditu",
     kind: "vydáno",
     description:
       "Komunitní aplikace ve stylu Redditu se subreddity, posty, vlákny komentářů, hlasy a nekonečným scrollováním. Postaveno na Next.js App Routeru s Prismou, Redis cache a NextAuth.",
   },
-  {
-    title: "Bojko Drive",
+  drive: {
     type: "Osobní · cloud storage",
     kind: "vydáno",
     description:
@@ -746,25 +759,30 @@ const PROJECTS_CZ_OVERRIDES: Partial<Project>[] = [
       "Dobré UX praktiky jako změna pořadí položek atd.",
     ],
   },
-  {
-    title: "Autoškola Poppková · v2",
-    type: "Freelance · redesign",
-    kind: "vydáno",
+  poppkova2: {
+    type: "Freelance · redesign + CMS",
+    kind: "produkce",
     description:
-      "Kompletní redesign a CMS rebuild mého úplně prvního klientského projektu. Nové UI v Tailwindu, vlastní PHP CMS, aby si majitelka mohla ceny, kurzy a recenze řídit sama.",
+      "Nový web pro mého úplně prvního klienta, autoškolu. Vzhled vychází z **modré dopravní značky**. Za webem stojí **vlastní CMS v PHP**, ve kterém si majitelka sama spravuje termíny a kapacitu kurzů, ceník, učitele, galerie i recenze.",
+    bullets: [
+      "Termíny s kapacitou · zápis přihlášky jedním klikem, volná místa se propíšou na web",
+      "Hromadné nahrávání fotek · zmenšení v prohlížeči, uložení bez EXIF a GPS",
+      "Moderace recenzí, ceník a poplatky, učitelé, tři galerie, nastavení webu",
+      "CSRF tokeny, prepared statements, omezení pokusů o přihlášení podle IP",
+      "GDPR · cookies jen se souhlasem, mapa Google se načte až po něm",
+    ],
   },
-  {
-    title: "Autoškola Poppková · v1",
+  poppkova: {
     type: "Středoškolská práce",
     kind: "archivováno",
     description:
       "Můj úplně první projekt: maturitní práce. PHP + MySQL + ručně psané HTML/CSS. Projekt, který mě k tomuhle oboru přitáhl.",
   },
-];
+};
 
 export const PROJECTS: Record<Lang, Project[]> = {
   english: PROJECTS_EN,
-  czech: PROJECTS_EN.map((p, i) => ({ ...p, ...PROJECTS_CZ_OVERRIDES[i] })),
+  czech: PROJECTS_EN.map((p) => ({ ...p, ...PROJECTS_CZ[p.slug] })),
 };
 
 // --------------------------------------------------------------------
@@ -841,7 +859,7 @@ export const EXPERIENCE: Record<Lang, ExperienceItem[]> = {
       role: "Bc. Informatika",
       org: "VŠB-TUO · Ostrava",
       kind: "education",
-      desc: "Tříleté bakalářské studium informatiky. Algoritmy, softwarové inženýrství, datové struktuy, paralelní systémy, matematika, lineární algebra, webové technologie, databáze, logika, teoretická informatika, operační systémy, počítačová grafika či strojové učení. Absolvoval jsem v roce 2025.",
+      desc: "Tříleté bakalářské studium informatiky. Algoritmy, softwarové inženýrství, datové struktury, paralelní systémy, matematika, lineární algebra, webové technologie, databáze, logika, teoretická informatika, operační systémy, počítačová grafika či strojové učení. Absolvoval jsem v roce 2025.",
     },
     {
       when: "2022",
@@ -1000,7 +1018,11 @@ export const TESTIMONIALS: Record<Lang, Testimonial[]> = {
 // --------------------------------------------------------------------
 export type CertCompany = "oracle" | "cisco" | "ecdl";
 export type CertSkillIcon =
-  "sql" | "database-design" | "networking" | "dotnet" | "it";
+  | "sql"
+  | "database-design"
+  | "networking"
+  | "dotnet"
+  | "it";
 
 export type CertSkill = { label: string; icon: CertSkillIcon };
 
@@ -1012,6 +1034,7 @@ export type Certificate = {
   date: string;
   file: string; // path to the PDF
   preview: string; // path to the rendered preview image
+  previewSize: [width: number, height: number];
   skills: CertSkill[];
 };
 
@@ -1029,6 +1052,7 @@ const CERT_BASE: CertBase[] = [
     date: { english: "May 2024", czech: "květen 2024" },
     file: "/certs/clmsCertificate2.pdf",
     preview: "/certs/previews/clmsCertificate2.jpg",
+    previewSize: [1000, 773],
     skills: [{ icon: "sql", english: "SQL", czech: "SQL" }],
   },
   {
@@ -1039,6 +1063,7 @@ const CERT_BASE: CertBase[] = [
     date: { english: "April 2024", czech: "duben 2024" },
     file: "/certs/clmsCertificate.pdf",
     preview: "/certs/previews/clmsCertificate.jpg",
+    previewSize: [1000, 773],
     skills: [
       { icon: "sql", english: "SQL", czech: "SQL" },
       {
@@ -1056,6 +1081,7 @@ const CERT_BASE: CertBase[] = [
     date: { english: "September 2021", czech: "září 2021" },
     file: "/certs/ccnaCertificate.pdf",
     preview: "/certs/previews/ccnaCertificate.jpg",
+    previewSize: [1000, 726],
     skills: [
       { icon: "networking", english: "Networking", czech: "Počítačové sítě" },
     ],
@@ -1068,6 +1094,7 @@ const CERT_BASE: CertBase[] = [
     date: { english: "March 2020", czech: "březen 2020" },
     file: "/certs/ecdlCertificate.pdf",
     preview: "/certs/previews/ecdlCertificate.jpg",
+    previewSize: [1000, 726],
     skills: [
       { icon: "sql", english: "SQL", czech: "SQL" },
       { icon: "dotnet", english: "C# / .NET", czech: "C# / .NET" },
@@ -1081,6 +1108,7 @@ const CERT_BASE: CertBase[] = [
     date: { english: "November 2019", czech: "listopad 2019" },
     file: "/certs/ITessentialsCertificate.pdf",
     preview: "/certs/previews/ITessentialsCertificate.jpg",
+    previewSize: [1000, 726],
     skills: [
       { icon: "networking", english: "Networking", czech: "Počítačové sítě" },
       { icon: "it", english: "IT fundamentals", czech: "Základy IT" },

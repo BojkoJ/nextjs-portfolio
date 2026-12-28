@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/context/language-context";
+import { COPY } from "@/lib/data";
 import { SegmentToggle } from "./ui/SegmentToggle";
 import type { Lang } from "@/lib/data";
 
@@ -10,6 +11,7 @@ type ThemeValue = "light" | "dark";
 
 export default function TopControls() {
   const { language, setLanguage } = useLanguage();
+  const copy = COPY[language];
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -24,7 +26,7 @@ export default function TopControls() {
   return (
     <div className="top-controls">
       <SegmentToggle<Lang>
-        ariaLabel="Language"
+        ariaLabel={copy.languageLabel}
         value={language}
         onChange={setLanguage}
         items={[
@@ -33,12 +35,12 @@ export default function TopControls() {
         ]}
       />
       <SegmentToggle<ThemeValue>
-        ariaLabel="Theme"
+        ariaLabel={copy.themeLabel}
         value={theme}
         onChange={setTheme}
         items={[
-          { value: "light", icon: "sun", title: "Light" },
-          { value: "dark", icon: "moon", title: "Dark" },
+          { value: "light", icon: "sun", title: copy.themeLight },
+          { value: "dark", icon: "moon", title: copy.themeDark },
         ]}
       />
     </div>
